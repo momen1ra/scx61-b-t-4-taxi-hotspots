@@ -76,7 +76,7 @@
 - **Mahmoud:** `I worked on the serial baseline and the data pipeline.`
 - **Ahmed Hany:** I worked on the Spark distributed job and the correctness test.
 - **Adham:** `I worked on the benchmarks, results and failure log.`
-- **Hassan:** `I worked on the hotspot map and the sample data.`
+- **Hassan:** `I worked on the hotspot map and the sample data
 
 > اكتب جنب اسمك **جملتك أنت** (تعديلها مسموح) — بس لازم السطر بتاعك يفضل موجود.
 
