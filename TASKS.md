@@ -17,21 +17,21 @@
 
 | # | المهمة | التفاصيل |
 |---|---|---|
-| 1 | **commit من حسابه** | افتح https://github.com/momen1ra/scx61-b-t-4-taxi-hotspots → غيّر سطر في `CONTRIBUTIONS.md` (اكتب: "I worked on the serial baseline") → دوس **Commit changes** |
+| 1 | **commit من حسابه** | افتح رابط التعديل في قسم ✍️ تحت → اكتب جملتك → **Commit changes** |
 | 2 | **يشرح جزأه** | اتدرب تشرح: إيه الـserial baseline وليه بيتعمل الأول (pandas على عيّنة 250k = المرجع اللي بيتحاور عليه كل حاجة) |
 
 ## 👤 Ahmed Hany (Ahmed-Hany4223)
 
 | # | المهمة | التفاصيل |
 |---|---|---|
-| 1 | **commit من حسابه** | نفس الخطوة — عدّل سطر في CONTRIBUTIONS → **Commit changes** |
+| 1 | **commit من حسابه** | افتح رابط التعديل في قسم ✍️ تحت → اكتب جملتك → **Commit changes** |
 | 2 | **يشرح جزأه** | اتدرب تشرح: كود `src/distributed/hotspots.py` — إزاي الـgroupBy بيعمل shuffle، وbug الـschema بين الشهور (int64 مقابل int32) وإحنا حلّيناه إزاي |
 
 ## 👤 Adham (adham417)
 
 | # | المهمة | التفاصيل |
 |---|---|---|
-| 1 | **commit من حسابه** | عدّل سطر في CONTRIBUTIONS → **Commit changes** |
+| 1 | **commit من حسابه** | افتح رابط التعديل في قسم ✍️ تحت → اكتب جملتك → **Commit changes** |
 | 2 | **يشرح جزأه** | اتدرب تشرح: جدول القياسات (README §7) + FAILURE_LOG B6 — **ليه 4 workers أبطأ** على لابتوب 4 cores (الجواب الكامل في الملف نفسه) |
 
 ## 👤 Hassan (hassanradwan12006-glitch)
@@ -39,7 +39,7 @@
 | # | المهمة | التفاصيل |
 |---|---|---|
 | 0 | **يقبل الدعوة الأول** → https://github.com/notifications | ⏳ لسه معلّقة |
-| 1 | **commit من حسابه** | عدّل سطر في CONTRIBUTIONS → **Commit changes** |
+| 1 | **commit من حسابه** | افتح رابط التعديل في قسم ✍️ تحت → اكتب جملتك → **Commit changes** |
 | 2 | **يشرح جزأه** | اتدرب تشرح: خريطة `docs/hotspots_per_hour.png` — إيه اللي باين فيها (Midtown في وقت الذروة 12:00–19:00، JFK كنقطة معزولة) |
 
 ## 🎬 فيديو الديمو (3–5 دقايق) — مسؤوله: حسن + مساعده أدهم
@@ -61,6 +61,24 @@
 - **الأحد 14:** تدريب العرض (كل واحد 3–5 دقايق) + النسب تتكتب + تسليم 11:59 PM
 - **الثلاثاء 15 / الأربعاء 16:** العرض
 - **السبت 26:** LinkedIn post
+
+---
+
+## ✍️ كل واحد يكتب هنا (خطوة الـcommit)
+
+> **افتح الملف للتعديل:** دوس على الرابط → **Edit** (أيقونة القلم ✏️) →
+> اكتب على السطر بتاعك → انزل تحت → اكتب رسالة زي `Add my contribution note` →
+> دوس **Commit changes**. خلاص — الـcommit هيظهر باسمك.
+>
+> رابط التع المباشر:
+> `https://github.com/momen1ra/scx61-b-t-4-taxi-hotspots/edit/main/TASKS.md`
+
+- **Mahmoud:** `I worked on the serial baseline and the data pipeline.`
+- **Ahmed Hany:** `I worked on the Spark distributed job and the correctness test.`
+- **Adham:** `I worked on the benchmarks, results and failure log.`
+- **Hassan:** `I worked on the hotspot map and the sample data.`
+
+> اكتب جنب اسمك **جملتك أنت** (تعديلها مسموح) — بس لازم السطر بتاعك يفضل موجود.
 
 ---
 
