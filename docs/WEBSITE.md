@@ -95,6 +95,7 @@ https://momen1ra.github.io/scx61-b-t-4-taxi-hotspots/
 | `docs/index.html` | **🔑 الويب سايت** (اللي فوق) |
 | `docs/WEBSITE.md` | **الملف ده** — دليلك للكل |
 | `docs/slides.pdf` | **الـslides الرسمية** (10 شرائح) — بتتولّد من `make_slides.py` |
+| `docs/demo.mp4` | **📹 فيديو الديمو** (3:19 دقيقة، تسجيل شاشة حقيقي، من غير صوت) — مرتبط في README §3 |
 | `docs/make_slides.py` | كود توليد الـslides (لو عدّلت الأرقام، شغّله يحدّثها) |
 | `docs/speedup.png` | رسم الـspeedup (مطلوب في المقرر) |
 | `docs/hotspots_per_hour.png` | **خريطة الـhotspots لكل ساعة** (proof المقرر) |
@@ -140,6 +141,7 @@ https://momen1ra.github.io/scx61-b-t-4-taxi-hotspots/
 | 15/12 | إضافة قسم "Bugs we hit" + قسم "Deliverables" + وسوم مشاركة (OG) | `docs/index.html` |
 | 15/12 | ربط لينك الموقع في أول README | `README.md` |
 | 15/12 | كتابة الدليل ده | `docs/WEBSITE.md` |
+| 15/12 | تصوير فيديو الديمو (3:19) وربطه في README §3 + تحديث الموقع | `docs/demo.mp4` |
 
 ---
 

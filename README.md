@@ -22,7 +22,11 @@ Fall 2026.
 
 ## 3. Demo
 
-- Video (3–5 min): `<link after recording>`
+- Video (3 min 19 s, no audio — screen recording of a real run):
+  [docs/demo.mp4](docs/demo.mp4)
+
+  <video src="https://github.com/momen1ra/scx61-b-t-4-taxi-hotspots/raw/main/docs/demo.mp4" controls width="720"></video>
+
 - ![running](docs/screenshots/terminal.png)
 
 ## 4. The problem
