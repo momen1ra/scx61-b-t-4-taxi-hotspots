@@ -25,8 +25,13 @@ https://momen1ra.github.io/scx61-b-t-4-taxi-hotspots/
 | 4 | Benchmark | جدول الأرقام + speedup.png + architecture.png + تفسير "ليه 4 workers أبطأ" |
 | 5 | Watch it run | لقطة التيرمنال الحقيقية + شرح الـ3 خطوات (serial → spark → PASS) |
 | 6 | Run it in one command | أوامر التشغيل الجاهزة للنسخ |
-| 7 | Team B-T-4 | الأعضاء الخمسة بروفايلاتهم |
-| 8 | Footer | بيانات المقرر + رخصة الداتا |
+| 7 | Bugs we hit | 3 أخطاء من FAILURE_LOG (FileNotFound · Schema · 4 workers أبطأ) |
+| 8 | Deliverables | checklist المقرر: إيه اللي في الريبو ومكتمل |
+| 9 | Team B-T-4 | الأعضاء الخمسة بروفايلاتهم |
+| 10 | Footer | بيانات المقرر + رخصة الداتا |
+
+> **وسوم المشاركة (OG):** الصفحة فيها `og:title` و`og:description` و`og:image`
+> — يعني أول ما تحط اللينك في فيسبوك/لينكدإن **هيطلع بعنوان وصورة الخريطة** تلقائيًا.
 
 ### ✏️ إزاي أعدّل فيه (قولي وأنا أعمله، أو أنت لو عايز):
 
@@ -132,6 +137,8 @@ https://momen1ra.github.io/scx61-b-t-4-taxi-hotspots/
 |---|---|---|
 | 15/12 | إنشاء الويب سايت + تفعيل GitHub Pages | `docs/index.html` |
 | 15/12 | إضافة قسم "Watch it run" باللقطة الحقيقية | `docs/index.html` |
+| 15/12 | إضافة قسم "Bugs we hit" + قسم "Deliverables" + وسوم مشاركة (OG) | `docs/index.html` |
+| 15/12 | ربط لينك الموقع في أول README | `README.md` |
 | 15/12 | كتابة الدليل ده | `docs/WEBSITE.md` |
 
 ---

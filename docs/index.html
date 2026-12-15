@@ -4,6 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Taxi Hotspots on Spark — SCx61 Capstone</title>
+<meta name="description" content="NYC taxi pickup hotspots from 9.27M trips — serial pandas baseline vs distributed Spark on a Docker cluster. PASS correctness, 18 benchmark runs, honest numbers.">
+<meta property="og:title" content="Taxi Hotspots on Spark — SCx61 Capstone">
+<meta property="og:description" content="9.27M trips, one Docker command, row-for-row PASS. See the per-hour hotspot map and the honest benchmark numbers.">
+<meta property="og:image" content="https://momen1ra.github.io/scx61-b-t-4-taxi-hotspots/hotspots_per_hour.png">
+<meta property="og:type" content="website">
 <style>
   :root{
     --bg:#0f1115; --card:#171a21; --line:#262b36;
@@ -183,6 +188,52 @@ docker compose exec -T job bash benchmarks/run_benchmarks.sh
 open http://localhost:8080</pre>
     <p class="lead" style="margin-top:18px">Master UI shows <span class="pill">4 / 4 workers ALIVE</span>
       with 8 GiB of executor memory across the cluster.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Bugs we hit — and <em>wrote down</em></h2>
+    <p class="lead">Every project hides its failures. We logged six of them in
+      <code>docs/FAILURE_LOG.md</code>, each with root cause, smallest fix and verification.</p>
+    <div class="grid g3">
+      <div class="card"><h3>🔴 FileNotFound on the sample</h3>
+        <p>Relative paths broke once the job ran inside a container. Fixed by anchoring every path
+          to the project root — one line, verified with <code>make run</code>.</p></div>
+      <div class="card"><h3>🟠 Schema mismatch between months</h3>
+        <p>January stored <code>PULocationID</code> as int64, Feb/Mar as int32 — the union crashed.
+          Fixed by reading each file separately, casting, then <code>unionByName</code>.</p></div>
+      <div class="card"><h3>🟡 4 workers slower than 1</h3>
+        <p>JVM threads oversubscribed the 4 physical cores. Tuned <code>ActiveProcessorCount</code>
+          and shuffle partitions (−40% runtime) — and published the honest numbers anyway.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Deliverables — <em>what's in the repo</em></h2>
+    <p class="lead">Everything the course asks for, committed and tagged.</p>
+    <div class="grid g3">
+      <div class="card"><h3>✅ Code &amp; correctness</h3>
+        <p>Serial baseline, distributed Spark job, one-command Docker cluster,
+           PASS/FAIL test printing 245,918 = 245,918.</p></div>
+      <div class="card"><h3>✅ Benchmarks</h3>
+        <p><code>results.csv</code> with all 18 raw timings, median tables, speedup chart
+           and a 3-line explanation of what we measured.</p></div>
+      <div class="card"><h3>✅ Docs</h3>
+        <p>12-section README, architecture diagram, failure log (6 entries),
+           <code>slides.pdf</code> (10 slides), hotspot map proof, this website.</p></div>
+      <div class="card"><h3>✅ Team &amp; honesty</h3>
+        <p>CONTRIBUTIONS.md with agreed 20% × 5 split, every member committing from their
+           own GitHub account, tag <b>v1.0</b>.</p></div>
+      <div class="card"><h3>✅ Data rules</h3>
+        <p>1.7 MB sample committed (&lt; 5 MB), full dataset fetched by
+           <code>download.sh</code>, zero secrets or credentials in history.</p></div>
+      <div class="card"><h3>▶️ Next: demo video</h3>
+        <p>3–5 minute walkthrough: cluster up → run → benchmark → map → failure log.
+           Linked in the README.</p></div>
+    </div>
   </div>
 </section>
 
