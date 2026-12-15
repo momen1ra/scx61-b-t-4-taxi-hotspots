@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Taxi Hotspots on Spark — SCx61 Capstone</title>
+<style>
+  :root{
+    --bg:#0f1115; --card:#171a21; --line:#262b36;
+    --txt:#e8eaf0; --mut:#98a2b3; --acc:#4da3ff; --ok:#3ddc84; --warn:#ffb454;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--txt);font:16px/1.6 "Segoe UI",system-ui,sans-serif}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+  header{padding:64px 0 40px;border-bottom:1px solid var(--line)}
+  .tag{display:inline-block;background:#1e293b;color:var(--acc);border:1px solid #2b3a52;
+       padding:4px 12px;border-radius:99px;font-size:13px;letter-spacing:.5px}
+  h1{font-size:44px;line-height:1.15;margin:18px 0 10px;font-weight:800}
+  h1 span{color:var(--acc)}
+  .sub{color:var(--mut);font-size:18px;max-width:760px}
+  .btns{margin-top:26px;display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-block;padding:12px 22px;border-radius:10px;text-decoration:none;font-weight:600;font-size:15px}
+  .b1{background:var(--acc);color:#04121f}
+  .b2{background:transparent;color:var(--txt);border:1px solid var(--line)}
+  .btn:hover{filter:brightness(1.1)}
+  section{padding:44px 0;border-bottom:1px solid var(--line)}
+  h2{font-size:26px;margin-bottom:6px}
+  h2 em{color:var(--acc);font-style:normal}
+  .lead{color:var(--mut);margin-bottom:24px}
+  .grid{display:grid;gap:16px}
+  .g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+  .card h3{font-size:16px;margin-bottom:8px}
+  .card p{color:var(--mut);font-size:14.5px}
+  .num{font-size:30px;font-weight:800;color:var(--ok);margin:4px 0}
+  .num.blue{color:var(--acc)}
+  .num.white{color:var(--txt)}
+  table{width:100%;border-collapse:collapse;background:var(--card);
+        border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  th,td{padding:13px 16px;text-align:left;border-bottom:1px solid var(--line);font-size:15px}
+  th{background:#1b1f28;color:var(--mut);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.6px}
+  tr:last-child td{border-bottom:none}
+  td b{color:var(--ok)}
+  .slow{color:var(--warn)}
+  figure{margin:22px 0;background:var(--card);border:1px solid var(--line);
+         border-radius:14px;padding:14px}
+  figure img{width:100%;border-radius:8px;display:block}
+  figcaption{color:var(--mut);font-size:13.5px;margin-top:10px;text-align:center}
+  pre{background:#0a0c10;border:1px solid var(--line);border-radius:12px;
+      padding:18px;overflow-x:auto;font-size:14.5px;color:#b9e5c8;margin-top:14px}
+  pre .c{color:#5c6675}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  @media(max-width:800px){.cols{grid-template-columns:1fr}h1{font-size:32px}}
+  .pill{display:inline-block;background:#12351f;color:var(--ok);border:1px solid #1d5c36;
+        padding:3px 10px;border-radius:99px;font-size:13px;font-weight:700}
+  footer{padding:34px 0 60px;color:var(--mut);font-size:14px}
+  footer a{color:var(--acc);text-decoration:none}
+  .team{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  .team a{background:var(--card);border:1px solid var(--line);border-radius:99px;
+          padding:7px 15px;color:var(--txt);text-decoration:none;font-size:14px}
+  .team a:hover{border-color:var(--acc)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <span class="tag">SCx61 DISTRIBUTED COMPUTING · CAIRO/BENHA UNIVERSITY · FALL 2026</span>
+    <h1>NYC Taxi <span>Hotspots</span><br>on a Spark Cluster</h1>
+    <p class="sub">Where should a dispatcher position cars before the rush hour? We answer it
+      from 9.27 million real NYC TLC trips — with a serial pandas baseline, a distributed
+      Spark job, a Docker cluster that starts with one command, and honest benchmark numbers.</p>
+    <div class="btns">
+      <a class="btn b1" href="https://github.com/momen1ra/scx61-b-t-4-taxi-hotspots">View on GitHub</a>
+      <a class="btn b2" href="https://github.com/momen1ra/scx61-b-t-4-taxi-hotspots/blob/main/docs/slides.pdf">Slides (PDF)</a>
+      <a class="btn b2" href="https://github.com/momen1ra/scx61-b-t-4-taxi-hotspots/blob/main/docs/FAILURE_LOG.md">Failure log</a>
+      <a class="btn b2" href="https://github.com/momen1ra/scx61-b-t-4-taxi-hotspots/releases/tag/v1.0">Tag v1.0</a>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>Results at a <em>glance</em></h2>
+    <p class="lead">Everything below is produced by the code in the repository — no hand-typed numbers.</p>
+    <div class="grid g3">
+      <div class="card"><h3>Correctness</h3><div class="num">PASS</div>
+        <p>Serial pandas and distributed Spark agree row-for-row: <b>245,918 = 245,918</b> trips,
+          120 hotspots each.</p></div>
+      <div class="card"><h3>Dataset</h3><div class="num blue">9.27M trips</div>
+        <p>3 months of NYC TLC yellow taxi (Jan–Mar 2023), 5,103 grid cells — plus a
+          1.7 MB sample committed to the repo.</p></div>
+      <div class="card"><h3>Benchmark</h3><div class="num white">18 runs</div>
+        <p>1 / 2 / 4 workers × 3 repetitions × 1-month and 3-month inputs,
+          median reported in <code>benchmarks/results.csv</code>.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>The <em>hotspot map</em> — the project's proof</h2>
+    <p class="lead">Top pickup cells for every hour of the day. Midtown Manhattan glows through the
+      afternoon and evening rush (12:00–19:00), JFK sits as the isolated hotspot south-east,
+      and the early morning hours spread thin — exactly the pattern a dispatcher would expect.</p>
+    <figure>
+      <img src="hotspots_per_hour.png" alt="NYC pickup hotspots by hour — 24 panels">
+      <figcaption>24 hourly panels generated from <code>benchmarks/out/full_3m.csv</code>
+        by <code>benchmarks/plot_hotspot_map.py</code></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Benchmark — <em>honest numbers</em></h2>
+    <p class="lead">Median of 3 runs per setting. On this 4-physical-core laptop, adding workers
+      <em>slows the job down</em> — we measured it, explained it (JVM thread oversubscription),
+      and documented it in the failure log instead of hiding it.</p>
+    <table>
+      <tr><th>Input</th><th>1 worker</th><th>2 workers</th><th>4 workers</th><th>Speedup @4</th></tr>
+      <tr><td>1 month</td><td><b>16.26 s</b></td><td>20.57 s</td><td class="slow">26.44 s</td><td class="slow">0.62×</td></tr>
+      <tr><td>3 months</td><td><b>20.84 s</b></td><td>22.50 s</td><td class="slow">28.34 s</td><td class="slow">0.74×</td></tr>
+    </table>
+    <div class="cols" style="margin-top:22px">
+      <figure><img src="speedup.png" alt="Speedup chart">
+        <figcaption>Measured speedup vs. ideal linear scaling</figcaption></figure>
+      <figure><img src="architecture.png" alt="Cluster architecture">
+        <figcaption>1 master + 4 workers + job container, <code>docker compose up</code></figcaption></figure>
+    </div>
+    <div class="card" style="margin-top:6px">
+      <h3>Why is 4 workers slower than 1?</h3>
+      <p>1) The laptop has 4 physical cores — Spark's executor threads plus the driver's
+         shuffle overhead oversubscribe them (fixed partially with
+         <code>-XX:ActiveProcessorCount</code> and <code>spark.sql.shuffle.partitions=32</code>,
+         recovering ~40%). 2) The dataset is small enough that communication dominates compute.
+         Full hypothesis list: <a href="https://github.com/momen1ra/scx61-b-t-4-taxi-hotspots/blob/main/docs/FAILURE_LOG.md" style="color:var(--acc)">FAILURE_LOG.md → B6</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Run it in <em>one command</em></h2>
+    <p class="lead">From a clean machine with Docker installed:</p>
+<pre><span class="c"># 1. clone &amp; start the cluster (master + 4 workers + job)</span>
+git clone https://github.com/momen1ra/scx61-b-t-4-taxi-hotspots.git
+cd scx61-b-t-4-taxi-hotspots
+docker compose up -d --build
+
+<span class="c"># 2. serial baseline → distributed job → correctness test</span>
+docker compose exec -T job bash run.sh
+<span class="c">#   serial trips      = 245,918</span>
+<span class="c">#   distributed trips = 245,918</span>
+<span class="c">#   PASS ✅</span>
+
+<span class="c"># 3. benchmarks (1 / 2 / 4 workers × 3 reps)</span>
+docker compose exec -T job bash benchmarks/run_benchmarks.sh
+
+<span class="c"># cluster UI</span>
+open http://localhost:8080</pre>
+    <p class="lead" style="margin-top:18px">Master UI shows <span class="pill">4 / 4 workers ALIVE</span>
+      with 8 GiB of executor memory across the cluster.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Team <em>B-T-4</em></h2>
+    <p class="lead">Every member commits from their own GitHub account — contribution split agreed at 20% each.</p>
+    <div class="team">
+      <a href="https://github.com/momen1ra">momen1ra — cluster, README, slides</a>
+      <a href="https://github.com/MahmoudAsh155">MahmoudAsh155 — serial baseline, data</a>
+      <a href="https://github.com/Ahmed-Hany4223">Ahmed-Hany4223 — Spark job, tests</a>
+      <a href="https://github.com/adham417">adham417 — benchmarks, docs</a>
+      <a href="https://github.com/hassanradwan12006-glitch">hassanradwan12006-glitch — hotspot map, sample</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><a href="https://github.com/momen1ra/scx61-b-t-4-taxi-hotspots">github.com/momen1ra/scx61-b-t-4-taxi-hotspots</a>
+      · tagged <code>v1.0</code> · SCx61 Distributed Computing, Faculty of Computers and AI, Benha University, Fall 2026</p>
+    <p style="margin-top:8px">Data: NYC TLC Yellow Taxi Trips (Jan–Mar 2023), used under the TLC data licence.</p>
+  </div>
+</footer>
+
+</body>
+</html>
