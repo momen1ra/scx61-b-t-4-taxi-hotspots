@@ -23,12 +23,13 @@ https://momen1ra.github.io/scx61-b-t-4-taxi-hotspots/
 | 2 | Results at a glance | أرقام سريعة: PASS · 9.27M رحلة · 18 تشغيل |
 | 3 | Hotspot map | خريطة الـ24 ساعة (الدليل الرئيسي بتاع المشروع) |
 | 4 | Benchmark | جدول الأرقام + speedup.png + architecture.png + تفسير "ليه 4 workers أبطأ" |
-| 5 | Watch it run | لقطة التيرمنال الحقيقية + شرح الـ3 خطوات (serial → spark → PASS) |
-| 6 | Run it in one command | أوامر التشغيل الجاهزة للنسخ |
-| 7 | Bugs we hit | 3 أخطاء من FAILURE_LOG (FileNotFound · Schema · 4 workers أبطأ) |
-| 8 | Deliverables | checklist المقرر: إيه اللي في الريبو ومكتمل |
-| 9 | Team B-T-4 | الأعضاء الخمسة بروفايلاتهم |
-| 10 | Footer | بيانات المقرر + رخصة الداتا |
+| 5 | **Live demo (تفاعلي)** | تيرمنال على الموقع بتدوس فيه — Start cluster · Run job · Test · Benchmarks · Hotspot map (خرج حقيقي) |
+| 6 | Watch it run | لقطة التيرمنال الحقيقية + شرح الـ3 خطوات (serial → spark → PASS) |
+| 7 | Run it in one command | أوامر التشغيل الجاهزة للنسخ |
+| 8 | Bugs we hit | 3 أخطاء من FAILURE_LOG (FileNotFound · Schema · 4 workers أبطأ) |
+| 9 | Deliverables | checklist المقرر: إيه اللي في الريبو ومكتمل |
+| 10 | Team B-T-4 | الأعضاء الخمسة بروفايلاتهم |
+| 11 | Footer | بيانات المقرر + رخصة الداتا |
 
 > **وسوم المشاركة (OG):** الصفحة فيها `og:title` و`og:description` و`og:image`
 > — يعني أول ما تحط اللينك في فيسبوك/لينكدإن **هيطلع بعنوان وصورة الخريطة** تلقائيًا.
@@ -142,6 +143,7 @@ https://momen1ra.github.io/scx61-b-t-4-taxi-hotspots/
 | 15/12 | ربط لينك الموقع في أول README | `README.md` |
 | 15/12 | كتابة الدليل ده | `docs/WEBSITE.md` |
 | 15/12 | تصوير فيديو الديمو (3:19) وربطه في README §3 + تحديث الموقع | `docs/demo.mp4` |
+| 15/12 | إضافة قسم Live demo التفاعلي (تيرمنال بيشتغل في المتصفح) | `docs/index.html` |
 
 ---
 
