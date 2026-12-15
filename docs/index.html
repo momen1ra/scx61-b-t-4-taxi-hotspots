@@ -141,6 +141,28 @@
 
 <section>
   <div class="wrap">
+    <h2>Watch it <em>run</em></h2>
+    <p class="lead">Live terminal output from the actual cluster run — serial baseline, distributed
+      job on 4 workers, then the correctness check comparing both results row-for-row.</p>
+    <figure>
+      <img src="screenshots/terminal.png" alt="Terminal output: serial vs distributed, PASS">
+      <figcaption><code>docker compose exec -T job bash run.sh</code> → both paths return 245,918 trips → <b>PASS</b></figcaption>
+    </figure>
+    <div class="grid g3" style="margin-top:6px">
+      <div class="card"><h3>① Serial baseline</h3><p>pandas on the committed sample —
+        <b style="color:var(--ok)">245,918 trips / 120 hotspots</b> in 1.2 s. The reference every
+        other result is compared against.</p></div>
+      <div class="card"><h3>② Distributed job</h3><p>spark-submit against the cluster —
+        4 executors pick up the shuffle stages, same <b style="color:var(--ok)">245,918 / 120</b>.</p></div>
+      <div class="card"><h3>③ Correctness test</h3><p><code>tests/test_correctness.py</code>
+        diffs both outputs line-by-line and prints a single verdict:
+        <b style="color:var(--ok)">PASS</b> — or FAIL if anything drifts.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
     <h2>Run it in <em>one command</em></h2>
     <p class="lead">From a clean machine with Docker installed:</p>
 <pre><span class="c"># 1. clone &amp; start the cluster (master + 4 workers + job)</span>
