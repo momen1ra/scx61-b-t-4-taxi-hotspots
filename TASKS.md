@@ -17,8 +17,7 @@
 
 | # | المهمة | التفاصيل |
 |---|---|---|
-| 1 | **commit من حسابه** | افتح رابط التعديل في قسم ✍️ تحت → اكتب جملتك → **Commit changes** |
-| 2 | **يشرح جزأه** | اتدرب تشرح: إيه الـserial baseline وليه بيتعمل الأول (pandas على عيّنة 250k = المرجع اللي بيتحاور عليه كل حاجة) |
+| 1 | I worked on the serial baseline and the data pipeline | 50 Minutes 
 
 ## 👤 Ahmed Hany (Ahmed-Hany4223)
 
